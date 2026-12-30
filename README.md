@@ -5,5 +5,7 @@ Implementation of the new Depiction standard
 ## License
 Licensed under (TBD). Refer to [LICENSE.md](LICENSE.md).
 
-## Documentation 
-Documentation can be found [here](https://repositorystandards.github.io/DepictionKit/). For generating the docs you must have [jazzy](https://github.com/realm/jazzy) installed and run the command `jazzy --build-tool-arguments -scheme,DepictionKit,-target,DepictionKit` from the root of the project
+## Documentation
+Documentation can be found [here](https://repostandards.github.io/DepictionKit/). It's written with [DocC](https://www.swift.org/documentation/docc/) in `DepictionKit/DepictionKit.docc`, and published on every push to `main`.
+
+To read it in Xcode, choose Product > Build Documentation. To build the website, run `./buildDocs.sh`.

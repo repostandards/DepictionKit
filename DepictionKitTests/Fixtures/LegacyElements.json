@@ -1,0 +1,361 @@
+{
+  "minVersion": "0.1",
+  "headerImage": "https://example.com/header.png",
+  "tintColor": "#ff2d55",
+  "class": "DepictionTabView",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Text",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Header"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Header, centered, not bold",
+          "alignment": 1,
+          "useBoldText": false,
+          "useBottomMargin": false
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Subheader",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Subheader, right aligned",
+          "alignment": 2,
+          "useBottomMargin": false
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionLabelView",
+          "text": "Label"
+        },
+        {
+          "class": "DepictionLabelView",
+          "text": "A label that is far too long for a single line, which Sileo would cut off",
+          "fontWeight": "semibold",
+          "fontSize": 16,
+          "textColor": "rgb(255, 149, 0)",
+          "margins": "{4, 32, 4, 0}"
+        },
+        {
+          "class": "DepictionLabelView",
+          "text": "No margins",
+          "useMargins": false
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "A paragraph with **bold**, *italic*, `code` and a [link](https://example.com/?a=b&c=d).\n\n## Features\n\n- First item\n- Second item, which is quite a bit longer so that it has to wrap onto another line\n    - Nested item\n\n1. One\n2. Two\n\n> A quote\n\n```\nlet answer = 42\n```\n\n<b>Inline HTML</b> works too."
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "<style>p{font-size:.85em}</style><div><p>Raw <a href=\"https://example.com\">HTML</a></p></div>",
+          "useRawFormat": true,
+          "useSpacing": false
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Media",
+      "views": [
+        {
+          "class": "DepictionScreenshotsView",
+          "itemCornerRadius": 8,
+          "itemSize": "{160, 346}",
+          "screenshots": [
+            {
+              "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAACtCAIAAACof289AAADO0lEQVR42uXPh1oODACA0feG2ntoa+/6/NmyZUW2iMhe2bJXRGRFRPaKiIx/7733Xu7jfZ5zA4eKAS9UqAg8V2Fg4JkKgwJ9KgwO9KkwpPypCkPLn6gwrLxXheHlvSqMKHusQmXZIxVGlvWoMKqsR4XRpQ9VGFP6QIWxpd0qjCvtVmF8yX0VJpTcU6Gq5K4KE0vuqjCp+I4Kk4tvqzCl+JYKU4tvqVBdfFOFaUU3VJhedF2FmqLrKswouqbCzMKrKswq7FJhdmGXCnMKr6gwt+CyyqtwpwrzCjpVmF9wSYXa/IsqLMjvUGFhfocKdfkXVFiUd16FxXntKtTntauwJO+cCkvzzqrQkHtGhWW5Z1RYnntahRW5p1RYmdOmwqqcNhVW55xUYU3OCRXWZreqsC67VYX12cdV2JB9TIXGrBYVNma1qLAp66gKm7OOqLAls1mFrZnNKmzLPKzC9sxDKuzIPKhCU/+DKq/CB1TY2X+/Crv671Nhd8Y+FfZk7FVhb8YeFfZl7FZhf/puFQ6k71LhYPpOFQ6lN6lwOK1Jhea0HSocSduuwtG0bSq0pG5T4VjqVhWOp25RoTV1swonUjercDJlkwptKRtVOJXSqMLplEYVziRvUOFs8noVziWvU6E9eZ0K55PWqnAhaY0KHUmrVbiYtFqFS/1WqdDZb6UKl/utUPGFryQuV6ErcZkKVxMbVLiW2KDC9cSlKtxIWKLCzYR6FW4l1KtwO2GxCnfiF6lwN75OhXvxdSrcj1+oQnfcAhUexNWq8DCuVoWeuPkqPIqdp8Lj2Lkq9MbOVeFJ7BwVnsbMVqEvZpYKz2JmqfA8ZqYKL2JmqPAyukaF16NrVHgjeroKb0ZPU+GtqGoV3o6qVuGdqKkqr8JTVHg3crIK70VOVuH9yEkqfBA5UYUPI6pU+CiiSoWPIyao8EnEeBU+DR+nwmfh41T4PHysCl+Ej1Hhy/DRKnwVNlqFr8NGqfBN2EgVvg2rVOG70EoVvg8docIPocNV+DF0mAo/hQxT4eeQoSr8EjJEhV9DBqvwW/BgFX4PHqTCH8EDVfgzuEKFv4IqVPg76DUV/gkaoMK/QQEV/gsKqPwPOHhaUIxvURgAAAAASUVORK5CYII=",
+              "accessibilityText": "Portrait"
+            },
+            {
+              "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK0AAABQCAIAAADkwWLTAAABlUlEQVR42u3Si04OAACA0S+VbpJKpVSSJKkkXsbMzMzMbGZmZkkiSZJU0kXllySRJEkqkaSZmZnNrFkzM7OZmZmZteFBvu08wmHTs80SG6e3SBQ93SpRNLVNYsOT7RKFkzskCh/vlFj/aJdEwcRuiYKHeyTyx/dK5I3tk8gb3S+x7sEBidyRgxK59w9JrB0ulsi5VyKRM1QqseZumUT2YLlE9p0KidUDlRJZt6sksvqrJVbdqpHI7KuVyLxZJ7HyRoNERm+jRMb1ZokVPa0S6dfaJNK7OyTSrgYkUrs6JVKvdEks7+yWSLncI5ES6JVIDvRJJF/ql1jWMSCR1D4okdQ2JJF4cVgioXVEIqFlVGJp87hEfNOERPyFSYm4ximJ2PPTErENMxJL6p9LxNS9kIg591Jice0rieizryWia95ILDrzViKq+p1E1OlZiciq9xIRp+YkIio/SISf/CgRVvFJIuzEZ4mF5V8kQo9/lQg99k0ipOy7RPDRHxLBpT8lFhz5JRFU8lsi6PAfCYrnpf8P/kr/AGkear21O6SVAAAAAElFTkSuQmCC",
+              "accessibilityText": "Landscape",
+              "video": false
+            },
+            {
+              "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8",
+              "accessibilityText": "Video",
+              "video": true
+            }
+          ]
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemCornerRadius": 8,
+          "itemSize": "{160, 346}",
+          "screenshots": []
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "iphone": {
+            "class": "DepictionScreenshotsView",
+            "itemCornerRadius": 4,
+            "itemSize": "{80, 173}",
+            "screenshots": [
+              {
+                "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAACtCAIAAACof289AAADO0lEQVR42uXPh1oODACA0feG2ntoa+/6/NmyZUW2iMhe2bJXRGRFRPaKiIx/7733Xu7jfZ5zA4eKAS9UqAg8V2Fg4JkKgwJ9KgwO9KkwpPypCkPLn6gwrLxXheHlvSqMKHusQmXZIxVGlvWoMKqsR4XRpQ9VGFP6QIWxpd0qjCvtVmF8yX0VJpTcU6Gq5K4KE0vuqjCp+I4Kk4tvqzCl+JYKU4tvqVBdfFOFaUU3VJhedF2FmqLrKswouqbCzMKrKswq7FJhdmGXCnMKr6gwt+CyyqtwpwrzCjpVmF9wSYXa/IsqLMjvUGFhfocKdfkXVFiUd16FxXntKtTntauwJO+cCkvzzqrQkHtGhWW5Z1RYnntahRW5p1RYmdOmwqqcNhVW55xUYU3OCRXWZreqsC67VYX12cdV2JB9TIXGrBYVNma1qLAp66gKm7OOqLAls1mFrZnNKmzLPKzC9sxDKuzIPKhCU/+DKq/CB1TY2X+/Crv671Nhd8Y+FfZk7FVhb8YeFfZl7FZhf/puFQ6k71LhYPpOFQ6lN6lwOK1Jhea0HSocSduuwtG0bSq0pG5T4VjqVhWOp25RoTV1swonUjercDJlkwptKRtVOJXSqMLplEYVziRvUOFs8noVziWvU6E9eZ0K55PWqnAhaY0KHUmrVbiYtFqFS/1WqdDZb6UKl/utUPGFryQuV6ErcZkKVxMbVLiW2KDC9cSlKtxIWKLCzYR6FW4l1KtwO2GxCnfiF6lwN75OhXvxdSrcj1+oQnfcAhUexNWq8DCuVoWeuPkqPIqdp8Lj2Lkq9MbOVeFJ7BwVnsbMVqEvZpYKz2JmqfA8ZqYKL2JmqPAyukaF16NrVHgjeroKb0ZPU+GtqGoV3o6qVuGdqKkqr8JTVHg3crIK70VOVuH9yEkqfBA5UYUPI6pU+CiiSoWPIyao8EnEeBU+DR+nwmfh41T4PHysCl+Ej1Hhy/DRKnwVNlqFr8NGqfBN2EgVvg2rVOG70EoVvg8docIPocNV+DF0mAo/hQxT4eeQoSr8EjJEhV9DBqvwW/BgFX4PHqTCH8EDVfgzuEKFv4IqVPg76DUV/gkaoMK/QQEV/gsKqPwPOHhaUIxvURgAAAAASUVORK5CYII=",
+                "accessibilityText": "iPhone"
+              }
+            ]
+          },
+          "ipad": {
+            "class": "DepictionScreenshotsView",
+            "itemCornerRadius": 4,
+            "itemSize": "{173, 80}",
+            "screenshots": [
+              {
+                "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK0AAABQCAIAAADkwWLTAAABlUlEQVR42u3Si04OAACA0S+VbpJKpVSSJKkkXsbMzMzMbGZmZkkiSZJU0kXllySRJEkqkaSZmZnNrFkzM7OZmZmZteFBvu08wmHTs80SG6e3SBQ93SpRNLVNYsOT7RKFkzskCh/vlFj/aJdEwcRuiYKHeyTyx/dK5I3tk8gb3S+x7sEBidyRgxK59w9JrB0ulsi5VyKRM1QqseZumUT2YLlE9p0KidUDlRJZt6sksvqrJVbdqpHI7KuVyLxZJ7HyRoNERm+jRMb1ZokVPa0S6dfaJNK7OyTSrgYkUrs6JVKvdEks7+yWSLncI5ES6JVIDvRJJF/ql1jWMSCR1D4okdQ2JJF4cVgioXVEIqFlVGJp87hEfNOERPyFSYm4ximJ2PPTErENMxJL6p9LxNS9kIg591Jice0rieizryWia95ILDrzViKq+p1E1OlZiciq9xIRp+YkIio/SISf/CgRVvFJIuzEZ4mF5V8kQo9/lQg99k0ipOy7RPDRHxLBpT8lFhz5JRFU8lsi6PAfCYrnpf8P/kr/AGkear21O6SVAAAAAElFTkSuQmCC",
+                "accessibilityText": "iPad"
+              }
+            ]
+          }
+        },
+        {
+          "class": "DepictionImageView",
+          "URL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAA3ElEQVR42s3C5yoAAABG0WvvvffeI/9JkiRJJEmSJJEkSZJEkiRJkue9XuM7HfwjKv4WRMWfwqj4XRQVv4qj4mdJVPwojYrvZVHxrTwqvlZExZfKqPhcFRWfqqPiY01UfKiNivd1UfGuPireNkTFm8aoeN0UFa+ao+JlS1S8aI2K521R8aw9Kp52RMWTzqh43BUVj7qj4mFPVDzojYr7fVFxrz8q7g5ExZ3BqLg9FBW3hqPi5khU3BiNiutjUXFtPCquTkTFlcmouDwVFZemo+LiTFRcmI2K83NR/wFuSG8kMff++gAAAABJRU5ErkJggg==",
+          "width": 48,
+          "height": 48,
+          "cornerRadius": 24,
+          "alignment": 1
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 10
+        },
+        {
+          "class": "DepictionImageView",
+          "URL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK0AAABQCAIAAADkwWLTAAABlUlEQVR42u3Si04OAACA0S+VbpJKpVSSJKkkXsbMzMzMbGZmZkkiSZJU0kXllySRJEkqkaSZmZnNrFkzM7OZmZmZteFBvu08wmHTs80SG6e3SBQ93SpRNLVNYsOT7RKFkzskCh/vlFj/aJdEwcRuiYKHeyTyx/dK5I3tk8gb3S+x7sEBidyRgxK59w9JrB0ulsi5VyKRM1QqseZumUT2YLlE9p0KidUDlRJZt6sksvqrJVbdqpHI7KuVyLxZJ7HyRoNERm+jRMb1ZokVPa0S6dfaJNK7OyTSrgYkUrs6JVKvdEks7+yWSLncI5ES6JVIDvRJJF/ql1jWMSCR1D4okdQ2JJF4cVgioXVEIqFlVGJp87hEfNOERPyFSYm4ximJ2PPTErENMxJL6p9LxNS9kIg591Jice0rieizryWia95ILDrzViKq+p1E1OlZiciq9xIRp+YkIio/SISf/CgRVvFJIuzEZ4mF5V8kQo9/lQg99k0ipOy7RPDRHxLBpT8lFhz5JRFU8lsi6PAfCYrnpf8P/kr/AGkear21O6SVAAAAAElFTkSuQmCC",
+          "width": 0,
+          "height": 60,
+          "cornerRadius": 4,
+          "alignment": 2
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 10
+        },
+        {
+          "class": "DepictionImageView",
+          "URL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK0AAABQCAIAAADkwWLTAAABlUlEQVR42u3Si04OAACA0S+VbpJKpVSSJKkkXsbMzMzMbGZmZkkiSZJU0kXllySRJEkqkaSZmZnNrFkzM7OZmZmZteFBvu08wmHTs80SG6e3SBQ93SpRNLVNYsOT7RKFkzskCh/vlFj/aJdEwcRuiYKHeyTyx/dK5I3tk8gb3S+x7sEBidyRgxK59w9JrB0ulsi5VyKRM1QqseZumUT2YLlE9p0KidUDlRJZt6sksvqrJVbdqpHI7KuVyLxZJ7HyRoNERm+jRMb1ZokVPa0S6dfaJNK7OyTSrgYkUrs6JVKvdEks7+yWSLncI5ES6JVIDvRJJF/ql1jWMSCR1D4okdQ2JJF4cVgioXVEIqFlVGJp87hEfNOERPyFSYm4ximJ2PPTErENMxJL6p9LxNS9kIg591Jice0rieizryWia95ILDrzViKq+p1E1OlZiciq9xIRp+YkIio/SISf/CgRVvFJIuzEZ4mF5V8kQo9/lQg99k0ipOy7RPDRHxLBpT8lFhz5JRFU8lsi6PAfCYrnpf8P/kr/AGkear21O6SVAAAAAElFTkSuQmCC",
+          "width": 1730,
+          "height": 800,
+          "cornerRadius": 4,
+          "horizontalPadding": 16
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 10
+        },
+        {
+          "class": "DepictionVideoView",
+          "URL": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8",
+          "width": 288,
+          "height": 162,
+          "cornerRadius": 8,
+          "alignment": 1
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 10
+        },
+        {
+          "class": "DepictionWebView",
+          "URL": "https://www.youtube.com/embed/YE7VzlLtp-4",
+          "width": 288,
+          "height": 162,
+          "cornerRadius": 3,
+          "alignment": 1
+        },
+        {
+          "class": "DepictionWebView",
+          "URL": "https://example.com",
+          "width": 288,
+          "height": 162
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Layout",
+      "views": [
+        {
+          "class": "DepictionStackView",
+          "orientation": "landscape",
+          "views": [
+            {
+              "class": "DepictionSubheaderView",
+              "title": "New in Version 1.1.0",
+              "useBoldText": true,
+              "useBottomMargin": false
+            },
+            {
+              "class": "DepictionButtonView",
+              "action": "https://example.com/changelog",
+              "isLink": true,
+              "view": {
+                "class": "DepictionLabelView",
+                "text": "Version History",
+                "fontSize": 12,
+                "alignment": 2,
+                "margins": "{21, 15, 6, 15}"
+              }
+            }
+          ]
+        },
+        {
+          "class": "DepictionStackView",
+          "xPadding": 15,
+          "backgroundColor": "rgba(255, 45, 85, 0.1)",
+          "views": [
+            {
+              "class": "DepictionLayerView",
+              "views": [
+                {
+                  "class": "DepictionSpacerView",
+                  "spacing": 32
+                },
+                {
+                  "class": "DepictionLabelView",
+                  "text": "Layered text",
+                  "fontWeight": "semibold",
+                  "margins": "{2, 32, 2, 15}"
+                },
+                {
+                  "class": "DepictionImageView",
+                  "URL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAA3ElEQVR42s3C5yoAAABG0WvvvffeI/9JkiRJJEmSJJEkSZJEkiRJkue9XuM7HfwjKv4WRMWfwqj4XRQVv4qj4mdJVPwojYrvZVHxrTwqvlZExZfKqPhcFRWfqqPiY01UfKiNivd1UfGuPireNkTFm8aoeN0UFa+ao+JlS1S8aI2K521R8aw9Kp52RMWTzqh43BUVj7qj4mFPVDzojYr7fVFxrz8q7g5ExZ3BqLg9FBW3hqPi5khU3BiNiutjUXFtPCquTkTFlcmouDwVFZemo+LiTFRcmI2K83NR/wFuSG8kMff++gAAAABJRU5ErkJggg==",
+                  "width": 24,
+                  "height": 24,
+                  "cornerRadius": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "class": "DepictionAutoStackView",
+          "horizontalSpacing": 8,
+          "views": [
+            {
+              "class": "DepictionLabelView",
+              "text": "One",
+              "preferredWidth": 120,
+              "alignment": 1
+            },
+            {
+              "class": "DepictionLabelView",
+              "text": "Two",
+              "preferredWidth": 120,
+              "alignment": 1
+            },
+            {
+              "class": "DepictionLabelView",
+              "text": "Three",
+              "preferredWidth": 120,
+              "alignment": 1
+            },
+            {
+              "class": "DepictionLabelView",
+              "text": "Four",
+              "preferredWidth": 2000,
+              "alignment": 1
+            }
+          ]
+        },
+        {
+          "class": "DepictionButtonView",
+          "text": "Filled button",
+          "action": "depiction-https://example.com/depiction.json"
+        },
+        {
+          "class": "DepictionButtonView",
+          "action": "showRepoContext",
+          "backupAction": "https://example.com",
+          "yPadding": 4,
+          "view": {
+            "class": "DepictionLabelView",
+            "text": "Filled button with a view",
+            "alignment": 1,
+            "margins": "{4, 16, 4, 16}"
+          }
+        },
+        {
+          "class": "DepictionButtonView",
+          "text": "Link",
+          "isLink": true,
+          "action": "mailto:someone@example.com"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "1.0"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Compatibility",
+          "text": "iOS 13.0 up to and including iOS 27.2, on every device"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Table button",
+          "action": "https://example.com"
+        },
+        {
+          "class": "DepictionRatingView",
+          "rating": 3.5,
+          "alignment": 0
+        },
+        {
+          "class": "DepictionRatingView",
+          "rating": 5,
+          "alignment": 1
+        },
+        {
+          "class": "DepictionRatingView",
+          "rating": 1,
+          "alignment": 2
+        },
+        {
+          "class": "DepictionReviewView",
+          "title": "Works great",
+          "author": "Someone",
+          "markdown": "I would **recommend** it.",
+          "rating": 4.5
+        },
+        {
+          "class": "DepictionMinVersionForceView",
+          "minVersion": "0.5",
+          "view": {
+            "class": "DepictionLabelView",
+            "text": "Shown, as the version is supported"
+          }
+        },
+        {
+          "class": "DepictionMinVersionForceView",
+          "minVersion": "99.0",
+          "view": {
+            "class": "DepictionLabelView",
+            "text": "NEVER SHOWN"
+          }
+        },
+        {
+          "class": "FeaturedBannersView",
+          "banners": []
+        },
+        {
+          "class": "DepictionLabelView"
+        }
+      ]
+    }
+  ]
+}

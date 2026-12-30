@@ -16,8 +16,10 @@ struct ExampleDepiction {
 class MainViewController: UIViewController {
     
     private let dataSource: [ExampleDepiction] = [
-        ExampleDepiction(name: "Aemulo Depiction", url: URL(string: "https://elihwyma.github.io/Aemulo/NativeDepiction.json")!),
-        ExampleDepiction(name: "Local Depiction", url: URL(string: "http://192.168.0.22:5000/static/AemuloDepiction.json")!)
+        ExampleDepiction(name: "Every Element", url: Bundle.main.url(forResource: "Elements", withExtension: "json")!),
+        ExampleDepiction(name: "Every Element (Sileo Format)", url: Bundle.main.url(forResource: "LegacyElements", withExtension: "json")!),
+        ExampleDepiction(name: "Chariz (Sileo Format)", url: URL(string: "https://chariz.com/api/sileo/package/me.nebula.ding/depiction.json")!),
+        ExampleDepiction(name: "Havoc (Sileo Format)", url: URL(string: "https://havoc.app/package/vivacity/depiction.json")!)
     ]
     
     private var tableView = UITableView()
@@ -38,7 +40,7 @@ class MainViewController: UIViewController {
         tableView.dataSource = self
         tableView.separatorStyle = .none
         tableView.backgroundColor = .clear
-        view.backgroundColor = .white
+        view.backgroundColor = .systemBackground
         
         navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Custom",
                                                             style: .done,
@@ -86,7 +88,7 @@ extension MainViewController: UITableViewDataSource {
         cell.accessoryType = .disclosureIndicator
         cell.textLabel?.text = dataSource[indexPath.row].name
         cell.backgroundColor = .clear
-        cell.textLabel?.textColor = .black
+        cell.textLabel?.textColor = .label
         return cell
     }
     

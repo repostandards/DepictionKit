@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Screenshot: Codable {
+public struct Screenshot: Codable, Sendable {
     
     let url: URL
     

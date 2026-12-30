@@ -7,7 +7,7 @@
 
 import Foundation
 
-public protocol TableElementProperties: Codable {
+public protocol TableElementProperties: Codable, Sendable {
     
 }
 

@@ -7,7 +7,7 @@
 
 import UIKit
 
-public enum FontWeight: String, Codable {
+public enum FontWeight: String, Codable, Sendable {
     
     case ultralight = "ultralight"
     case thin = "thin"

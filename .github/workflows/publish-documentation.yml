@@ -1,0 +1,32 @@
+name: Publish documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: publish-documentation
+
+jobs:
+  publish:
+    runs-on: xcode-27
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: ./buildDocs.sh
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .build/docs
+      - uses: actions/deploy-pages@v5
+        id: deployment

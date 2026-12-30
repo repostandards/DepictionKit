@@ -29,7 +29,7 @@ public struct ReviewProperties: ViewProperties, TintOverrideProperty {
         self.format = try container.decodeIfPresent(TextFormatting.self, forKey: .format) ?? .markdown
         if let rating = try container.decodeIfPresent(Double.self, forKey: .rating) {
             guard rating >= 0 && rating <= 5 else {
-                throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Rating  ust be between 0 and 5"))
+                throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Rating must be between 0 and 5"))
             }
             self.rating = rating
         } else {

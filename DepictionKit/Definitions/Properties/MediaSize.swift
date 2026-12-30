@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct MediaSize: Codable {
+public struct MediaSize: Codable, Sendable {
     
     let width: Double
     let height: Double

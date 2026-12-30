@@ -1,0 +1,164 @@
+{
+  "minVersion": "0.7.1",
+  "headerImage": "https://example.com/header.png",
+  "tintColor": "#ff4daf",
+  "class": "DepictionStackView",
+  "views": [
+    {
+      "class": "DepictionScreenshotsView",
+      "itemCornerRadius": 8,
+      "itemSize": "{160, 346}",
+      "screenshots": [
+        {
+          "url": "https://example.com/1.png",
+          "accessibilityText": "",
+          "video": false
+        },
+        {
+          "url": "https://example.com/2.png",
+          "accessibilityText": "",
+          "video": false
+        }
+      ]
+    },
+    {
+      "class": "DepictionSeparatorView"
+    },
+    {
+      "class": "DepictionMarkdownView",
+      "useSpacing": true,
+      "useRawFormat": true,
+      "markdown": "<base href=\"https://example.com/\"/><style>html,body{font:-apple-system-body;line-height:1.4}p,h1,h2,h3,h4,h5,h6,ol,ul{margin:0 0 1rem 0}.small{font-size:.85em}ul{list-style-type:disc}</style><div><h1>\nExample</h1>\n<p>\nDoes a <a href=\"/things\">thing</a>.</p>\n<h2>\nFeatures</h2>\n<ul>\n<li>\nSomething</li>\n<li>\nSomething else<ul>\n<li>\nNested</li>\n</ul>\n</li>\n</ul>\n</div>"
+    },
+    {
+      "class": "DepictionSeparatorView"
+    },
+    {
+      "class": "DepictionStackView",
+      "orientation": "landscape",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "New in Version 1.1.0",
+          "useBoldText": true,
+          "useBottomMargin": false
+        },
+        {
+          "class": "DepictionButtonView",
+          "action": "https://example.com/changelog",
+          "openExternal": false,
+          "isLink": true,
+          "view": {
+            "class": "DepictionLabelView",
+            "text": "Version History",
+            "fontSize": 12,
+            "alignment": 2,
+            "margins": "{21, 15, 6, 15}"
+          }
+        }
+      ]
+    },
+    {
+      "class": "DepictionLabelView",
+      "text": "Released July 31, 2023",
+      "fontSize": 12,
+      "margins": "{0, 15, 0, 15}"
+    },
+    {
+      "class": "DepictionMarkdownView",
+      "useSpacing": true,
+      "useRawFormat": true,
+      "markdown": "<base href=\"https://example.com/\"/><style>html,body{font:-apple-system-body;line-height:1.4}p,h1,h2,h3,h4,h5,h6,ol,ul{margin:0 0 1rem 0}.small{font-size:.85em}ul{list-style-type:disc}</style><div><ul>\n<li>\nBug fixes</li>\n</ul>\n</div>"
+    },
+    {
+      "class": "DepictionSeparatorView"
+    },
+    {
+      "class": "DepictionSubheaderView",
+      "title": "Sold by",
+      "useBoldText": true,
+      "useBottomMargin": false
+    },
+    {
+      "class": "DepictionSpacerView",
+      "spacing": 10
+    },
+    {
+      "class": "DepictionStackView",
+      "xPadding": 15,
+      "views": [
+        {
+          "class": "DepictionLayerView",
+          "views": [
+            {
+              "class": "DepictionSpacerView",
+              "spacing": 32
+            },
+            {
+              "class": "DepictionLabelView",
+              "text": "Developer",
+              "fontSize": 14,
+              "fontWeight": "semibold",
+              "margins": "{2, 32, 2, 15}"
+            },
+            {
+              "class": "DepictionImageView",
+              "URL": "https://example.com/avatar.png",
+              "width": 24,
+              "height": 24,
+              "cornerRadius": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "DepictionButtonView",
+      "action": "mailto:support%40example.com?subject=Example",
+      "openExternal": true,
+      "isLink": true,
+      "view": {
+        "class": "DepictionLabelView",
+        "text": "Email Support",
+        "fontSize": 12,
+        "margins": "{4, 15, 10, 15}"
+      }
+    },
+    {
+      "class": "DepictionSeparatorView"
+    },
+    {
+      "class": "DepictionSubheaderView",
+      "title": "Compatibility",
+      "useBoldText": true,
+      "useBottomMargin": false
+    },
+    {
+      "class": "DepictionMarkdownView",
+      "useRawFormat": true,
+      "markdown": "<base href=\"https://example.com/\"/><style>html,body{font:-apple-system-body;line-height:1.4}p,h1,h2,h3,h4,h5,h6,ol,ul{margin:0 0 1rem 0}.small{font-size:.85em}ul{list-style-type:disc}</style><p class=\"small\">Supports iPhone running iOS 13.0 – 16.5.</p>"
+    },
+    {
+      "class": "DepictionButtonView",
+      "action": "https://example.com/",
+      "isLink": true,
+      "yPadding": 8,
+      "text": "Logo",
+      "view": {
+        "class": "DepictionImageView",
+        "URL": "https://example.com/logo.png",
+        "width": 83,
+        "height": 30,
+        "cornerRadius": 0,
+        "alignment": 1,
+        "accessibilityText": "Logo"
+      }
+    },
+    {
+      "class": "DepictionMarkdownView",
+      "useRawFormat": true,
+      "useSpacing": false,
+      "markdown": "<style>html,body{font:-apple-system-body;line-height:1.4}p,h1,h2,h3,h4,h5,h6,ol,ul{margin:0 0 1rem 0}.small{font-size:.85em}ul{list-style-type:disc}</style><div><a href=\"https://example.com\">@example</a></div>"
+    }
+  ]
+}

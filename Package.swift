@@ -1,11 +1,11 @@
-// swift-tools-version:5.3
+// swift-tools-version:6.0
 
 import PackageDescription
 
 let package = Package(
     name: "DepictionKit",
     platforms: [
-        .iOS(.v12)
+        .iOS(.v13)
     ],
     products: [
         .library(name: "DepictionKit",
@@ -19,6 +19,10 @@ let package = Package(
         .target(name: "DepictionKit",
                 dependencies: ["Down"],
                 path: "DepictionKit",
-                exclude: ["Info.plist"])
+                exclude: ["Info.plist"]),
+        .testTarget(name: "DepictionKitTests",
+                    dependencies: ["DepictionKit"],
+                    path: "DepictionKitTests",
+                    resources: [.copy("Fixtures")])
     ]
 )

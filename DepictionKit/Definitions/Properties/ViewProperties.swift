@@ -7,6 +7,6 @@
 
 import Foundation
 
-public protocol ViewProperties: Codable {
+public protocol ViewProperties: Codable, Sendable {
     
 }

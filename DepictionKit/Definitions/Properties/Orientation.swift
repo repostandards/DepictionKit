@@ -7,7 +7,7 @@
 
 import Foundation
 
-public enum Orientation: String, Codable {
+public enum Orientation: String, Codable, Sendable {
     case horizontal = "horizontal"
     case vertical = "vertical"
 }

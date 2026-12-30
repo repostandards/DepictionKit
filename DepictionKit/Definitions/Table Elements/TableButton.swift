@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct TableButton: TableElementProperties {
+public struct TableButton: TableElementProperties {
     
     let text: String
     
@@ -19,13 +19,21 @@ struct TableButton: TableElementProperties {
     
     let tint_override: Color?
     
-    init(from decoder: Decoder) throws {
+    public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.text = try container.decode(String.self, forKey: .text)
         self.icon = try container.decodeIfPresent(URL.self, forKey: .icon)
         self.action = try container.decode(String.self, forKey: .action)
         self.external = try container.decodeIfPresent(Bool.self, forKey: .external) ?? false
         self.tint_override = try container.decodeIfPresent(Color.self, forKey: .tint_override)
+    }
+    
+    public init(text: String, icon: URL? = nil, action: String, external: Bool = false, tint_override: Color? = nil) {
+        self.text = text
+        self.icon = icon
+        self.action = action
+        self.external = external
+        self.tint_override = tint_override
     }
     
 }

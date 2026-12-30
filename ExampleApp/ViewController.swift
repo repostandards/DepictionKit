@@ -6,92 +6,103 @@
 //
 
 import UIKit
+import SafariServices
 import DepictionKit
-import Evander
 
 class DepictionViewController: UIViewController {
-
-    private var depictionView: DepictionContainer!
     
-    public var scrollView: UIScrollView = {
-        let scrollView = UIScrollView()
-        scrollView.translatesAutoresizingMaskIntoConstraints = false
-        return scrollView
-    }()
+    private let url: URL
+    private lazy var depictionView = NativeDepictionView(theme: NativeDepictionTheme(textColor: .label, separatorColor: .separator), delegate: self)
+    private let scrollView = UIScrollView()
+    private let loadingIndicator = UIActivityIndicatorView(style: .large)
     
     init(url: URL) {
+        self.url = url
         super.init(nibName: nil, bundle: nil)
-        
-        depictionView = DepictionContainer(url: url, presentationController: self, theme: configureTheme(), delegate: self)
-        
-        view.backgroundColor = .systemBackground
-        view.addSubview(scrollView)
-        scrollView.addSubview(depictionView)
-        NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
-            
-            depictionView.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
-            depictionView.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
-            depictionView.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
-            depictionView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
-            
-            depictionView.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor)
-        ])
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-
-    private func configureTheme() -> Theme {
-        Theme(text_color: .label,
-              background_color: .systemBackground,
-              tint_color: .systemBlue,
-              separator_color: .separator,
-              dark_mode: traitCollection.userInterfaceStyle == .dark)
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+        view.addSubview(scrollView)
+        view.addSubview(loadingIndicator)
+        scrollView.addSubview(depictionView)
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        loadingIndicator.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            
+            depictionView.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
+            depictionView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
+            depictionView.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
+            depictionView.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
+            depictionView.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
+            
+            loadingIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            loadingIndicator.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+        ])
+        load()
     }
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-
-        // Reconfigure the depiction theme
-        depictionView.theme = configureTheme()
-        navigationController?.navigationBar.tintColor = depictionView.tintColor
+    
+    private func load() {
+        loadingIndicator.startAnimating()
+        URLSession.shared.dataTask(with: url) { [weak self] data, _, error in
+            let result = Result {
+                if let error { throw error }
+                return try JSONDecoder().decode(NativeDepiction.self, from: data ?? Data())
+            }
+            DispatchQueue.main.async {
+                self?.didLoad(result)
+            }
+        }.resume()
+    }
+    
+    private func didLoad(_ result: Result<NativeDepiction, any Error>) {
+        switch result {
+        case .success(let depiction):
+            depictionView.depiction = depiction
+        case .failure(let error):
+            loadingIndicator.stopAnimating()
+            show(title: "Error Loading Depiction", message: String(describing: error))
+        }
+    }
+    
+    private func show(title: String, message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .cancel))
+        present(alert, animated: true)
     }
     
 }
 
-extension DepictionViewController: DepictionDelegate {
+extension DepictionViewController: NativeDepictionDelegate {
     
-    func depictionError(error: String) {
-        let alert = UIAlertController(title: "Error Parsing Depiction", message: error, preferredStyle: .alert)
-        self.present(alert, animated: true)
-    }
-    
-    func image(for url: URL, completion: @escaping ((UIImage?) -> Void)) -> Bool {
-        if let image = EvanderNetworking.image(url, cache: true, { refresh, image in
-            guard refresh,
-                  let image = image else { return }
-            completion(image)
-        }) {
-            completion(image)
+    func depictionView(_ depictionView: NativeDepictionView, handle action: DepictionAction) -> Bool {
+        switch action {
+        case .openURL(let url, let external):
+            if external {
+                UIApplication.shared.open(url)
+            } else {
+                present(SFSafariViewController(url: url), animated: true)
+            }
+        case .openDepiction(let url):
+            navigationController?.pushViewController(DepictionViewController(url: url), animated: true)
+        default:
+            show(title: "Action", message: String(describing: action))
         }
         return true
     }
- 
-    func handleAction(action: DepictionAction) {
-        NSLog("[DepictionKit] Action = \(action)")
+    
+    func depictionViewDidFinishLayout(_ depictionView: NativeDepictionView) {
+        loadingIndicator.stopAnimating()
+        navigationController?.navigationBar.tintColor = depictionView.effectiveTintColor
     }
     
-    func packageView(for package: DepictionPackage) -> UIView {
-        DepictionPackageView(package: package)
-    }
-    
-    func finishedDepictionLayout() {
-        navigationController?.navigationBar.tintColor = depictionView.tintColor
-    }
-
 }

@@ -7,10 +7,15 @@
 
 import Foundation
 
-struct TableItem: TableElementProperties {
+public struct TableItem: TableElementProperties {
     
     let title: String
     
     let text: String
+    
+    public init(title: String, text: String) {
+        self.title = title
+        self.text = text
+    }
     
 }

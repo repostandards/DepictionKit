@@ -1,0 +1,531 @@
+{
+  "$schema": "./schema.json",
+  "tint_color": {
+    "light_theme": "#5856d6",
+    "dark_theme": "#7d7aff"
+  },
+  "children": [
+    {
+      "name": "HeadingView",
+      "properties": {
+        "text": "Heading level 1"
+      }
+    },
+    {
+      "name": "HeadingView",
+      "properties": {
+        "text": "Heading level 2, centered",
+        "level": 2,
+        "alignment": "center",
+        "font_weight": "heavy"
+      }
+    },
+    {
+      "name": "HeadingView",
+      "properties": {
+        "text": "Heading level 3, right aligned, colored",
+        "level": 3,
+        "alignment": "right",
+        "text_color": {
+          "light_theme": "#ff2d55",
+          "dark_theme": "#ff375f"
+        }
+      }
+    },
+    {
+      "name": "HeadingView",
+      "properties": {
+        "text": "A long heading that does not wrap so it has to shrink",
+        "auto_wrap": false
+      }
+    },
+    {
+      "name": "Spacer",
+      "properties": {
+        "spacing": 12
+      }
+    },
+    {
+      "name": "Separator",
+      "properties": {}
+    },
+    {
+      "name": "TextView",
+      "properties": {
+        "content": "A paragraph with **bold**, *italic*, `code` and a [link](https://example.com/?a=b&c=d).\n\n## Features\n\n- First item\n- Second item, which is quite a bit longer so that it has to wrap onto another line\n    - Nested item\n\n1. One\n2. Two\n\n> A quote\n\n```\nlet answer = 42\n```\n\n<b>Inline HTML</b> works too."
+      }
+    },
+    {
+      "name": "TextView",
+      "properties": {
+        "content": "<p>HTML with an <a href=\"https://example.com\">overridden tint</a>.</p>",
+        "format": "html",
+        "tint_override": {
+          "light_theme": "#ff9500",
+          "dark_theme": "#ff9f0a"
+        }
+      }
+    },
+    {
+      "name": "Separator",
+      "properties": {}
+    },
+    {
+      "name": "Spacer",
+      "properties": {}
+    },
+    {
+      "name": "ImageView",
+      "properties": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAA3ElEQVR42s3C5yoAAABG0WvvvffeI/9JkiRJJEmSJJEkSZJEkiRJkue9XuM7HfwjKv4WRMWfwqj4XRQVv4qj4mdJVPwojYrvZVHxrTwqvlZExZfKqPhcFRWfqqPiY01UfKiNivd1UfGuPireNkTFm8aoeN0UFa+ao+JlS1S8aI2K521R8aw9Kp52RMWTzqh43BUVj7qj4mFPVDzojYr7fVFxrz8q7g5ExZ3BqLg9FBW3hqPi5khU3BiNiutjUXFtPCquTkTFlcmouDwVFZemo+LiTFRcmI2K83NR/wFuSG8kMff++gAAAABJRU5ErkJggg==",
+        "alt_text": "Left",
+        "image_size": {
+          "width": 48,
+          "height": 48
+        }
+      }
+    },
+    {
+      "name": "ImageView",
+      "properties": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAA3ElEQVR42s3C5yoAAABG0WvvvffeI/9JkiRJJEmSJJEkSZJEkiRJkue9XuM7HfwjKv4WRMWfwqj4XRQVv4qj4mdJVPwojYrvZVHxrTwqvlZExZfKqPhcFRWfqqPiY01UfKiNivd1UfGuPireNkTFm8aoeN0UFa+ao+JlS1S8aI2K521R8aw9Kp52RMWTzqh43BUVj7qj4mFPVDzojYr7fVFxrz8q7g5ExZ3BqLg9FBW3hqPi5khU3BiNiutjUXFtPCquTkTFlcmouDwVFZemo+LiTFRcmI2K83NR/wFuSG8kMff++gAAAABJRU5ErkJggg==",
+        "alt_text": "Center",
+        "image_size": {
+          "width": 48,
+          "height": 48
+        },
+        "alignment": "center",
+        "corner_radius": 24
+      }
+    },
+    {
+      "name": "ImageView",
+      "properties": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAA3ElEQVR42s3C5yoAAABG0WvvvffeI/9JkiRJJEmSJJEkSZJEkiRJkue9XuM7HfwjKv4WRMWfwqj4XRQVv4qj4mdJVPwojYrvZVHxrTwqvlZExZfKqPhcFRWfqqPiY01UfKiNivd1UfGuPireNkTFm8aoeN0UFa+ao+JlS1S8aI2K521R8aw9Kp52RMWTzqh43BUVj7qj4mFPVDzojYr7fVFxrz8q7g5ExZ3BqLg9FBW3hqPi5khU3BiNiutjUXFtPCquTkTFlcmouDwVFZemo+LiTFRcmI2K83NR/wFuSG8kMff++gAAAABJRU5ErkJggg==",
+        "alt_text": "Right",
+        "image_size": {
+          "width": 48,
+          "height": 48
+        },
+        "alignment": "right"
+      }
+    },
+    {
+      "name": "Spacer",
+      "properties": {}
+    },
+    {
+      "name": "ImageView",
+      "properties": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK0AAABQCAIAAADkwWLTAAABlUlEQVR42u3Si04OAACA0S+VbpJKpVSSJKkkXsbMzMzMbGZmZkkiSZJU0kXllySRJEkqkaSZmZnNrFkzM7OZmZmZteFBvu08wmHTs80SG6e3SBQ93SpRNLVNYsOT7RKFkzskCh/vlFj/aJdEwcRuiYKHeyTyx/dK5I3tk8gb3S+x7sEBidyRgxK59w9JrB0ulsi5VyKRM1QqseZumUT2YLlE9p0KidUDlRJZt6sksvqrJVbdqpHI7KuVyLxZJ7HyRoNERm+jRMb1ZokVPa0S6dfaJNK7OyTSrgYkUrs6JVKvdEks7+yWSLncI5ES6JVIDvRJJF/ql1jWMSCR1D4okdQ2JJF4cVgioXVEIqFlVGJp87hEfNOERPyFSYm4ximJ2PPTErENMxJL6p9LxNS9kIg591Jice0rieizryWia95ILDrzViKq+p1E1OlZiciq9xIRp+YkIio/SISf/CgRVvFJIuzEZ4mF5V8kQo9/lQg99k0ipOy7RPDRHxLBpT8lFhz5JRFU8lsi6PAfCYrnpf8P/kr/AGkear21O6SVAAAAAElFTkSuQmCC",
+        "alt_text": "Wider than the screen",
+        "image_size": {
+          "width": 1730,
+          "height": 800
+        },
+        "corner_radius": 12
+      }
+    },
+    {
+      "name": "ScreenshotsView",
+      "properties": {
+        "corner_radius": 12,
+        "screenshots": [
+          {
+            "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAACtCAIAAACof289AAADO0lEQVR42uXPh1oODACA0feG2ntoa+/6/NmyZUW2iMhe2bJXRGRFRPaKiIx/7733Xu7jfZ5zA4eKAS9UqAg8V2Fg4JkKgwJ9KgwO9KkwpPypCkPLn6gwrLxXheHlvSqMKHusQmXZIxVGlvWoMKqsR4XRpQ9VGFP6QIWxpd0qjCvtVmF8yX0VJpTcU6Gq5K4KE0vuqjCp+I4Kk4tvqzCl+JYKU4tvqVBdfFOFaUU3VJhedF2FmqLrKswouqbCzMKrKswq7FJhdmGXCnMKr6gwt+CyyqtwpwrzCjpVmF9wSYXa/IsqLMjvUGFhfocKdfkXVFiUd16FxXntKtTntauwJO+cCkvzzqrQkHtGhWW5Z1RYnntahRW5p1RYmdOmwqqcNhVW55xUYU3OCRXWZreqsC67VYX12cdV2JB9TIXGrBYVNma1qLAp66gKm7OOqLAls1mFrZnNKmzLPKzC9sxDKuzIPKhCU/+DKq/CB1TY2X+/Crv671Nhd8Y+FfZk7FVhb8YeFfZl7FZhf/puFQ6k71LhYPpOFQ6lN6lwOK1Jhea0HSocSduuwtG0bSq0pG5T4VjqVhWOp25RoTV1swonUjercDJlkwptKRtVOJXSqMLplEYVziRvUOFs8noVziWvU6E9eZ0K55PWqnAhaY0KHUmrVbiYtFqFS/1WqdDZb6UKl/utUPGFryQuV6ErcZkKVxMbVLiW2KDC9cSlKtxIWKLCzYR6FW4l1KtwO2GxCnfiF6lwN75OhXvxdSrcj1+oQnfcAhUexNWq8DCuVoWeuPkqPIqdp8Lj2Lkq9MbOVeFJ7BwVnsbMVqEvZpYKz2JmqfA8ZqYKL2JmqPAyukaF16NrVHgjeroKb0ZPU+GtqGoV3o6qVuGdqKkqr8JTVHg3crIK70VOVuH9yEkqfBA5UYUPI6pU+CiiSoWPIyao8EnEeBU+DR+nwmfh41T4PHysCl+Ej1Hhy/DRKnwVNlqFr8NGqfBN2EgVvg2rVOG70EoVvg8docIPocNV+DF0mAo/hQxT4eeQoSr8EjJEhV9DBqvwW/BgFX4PHqTCH8EDVfgzuEKFv4IqVPg76DUV/gkaoMK/QQEV/gsKqPwPOHhaUIxvURgAAAAASUVORK5CYII=",
+            "alt_text": "Portrait"
+          },
+          {
+            "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK0AAABQCAIAAADkwWLTAAABlUlEQVR42u3Si04OAACA0S+VbpJKpVSSJKkkXsbMzMzMbGZmZkkiSZJU0kXllySRJEkqkaSZmZnNrFkzM7OZmZmZteFBvu08wmHTs80SG6e3SBQ93SpRNLVNYsOT7RKFkzskCh/vlFj/aJdEwcRuiYKHeyTyx/dK5I3tk8gb3S+x7sEBidyRgxK59w9JrB0ulsi5VyKRM1QqseZumUT2YLlE9p0KidUDlRJZt6sksvqrJVbdqpHI7KuVyLxZJ7HyRoNERm+jRMb1ZokVPa0S6dfaJNK7OyTSrgYkUrs6JVKvdEks7+yWSLncI5ES6JVIDvRJJF/ql1jWMSCR1D4okdQ2JJF4cVgioXVEIqFlVGJp87hEfNOERPyFSYm4ximJ2PPTErENMxJL6p9LxNS9kIg591Jice0rieizryWia95ILDrzViKq+p1E1OlZiciq9xIRp+YkIio/SISf/CgRVvFJIuzEZ4mF5V8kQo9/lQg99k0ipOy7RPDRHxLBpT8lFhz5JRFU8lsi6PAfCYrnpf8P/kr/AGkear21O6SVAAAAAElFTkSuQmCC",
+            "alt_text": "Landscape"
+          },
+          {
+            "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAACtCAIAAACof289AAADO0lEQVR42uXPh1oODACA0feG2ntoa+/6/NmyZUW2iMhe2bJXRGRFRPaKiIx/7733Xu7jfZ5zA4eKAS9UqAg8V2Fg4JkKgwJ9KgwO9KkwpPypCkPLn6gwrLxXheHlvSqMKHusQmXZIxVGlvWoMKqsR4XRpQ9VGFP6QIWxpd0qjCvtVmF8yX0VJpTcU6Gq5K4KE0vuqjCp+I4Kk4tvqzCl+JYKU4tvqVBdfFOFaUU3VJhedF2FmqLrKswouqbCzMKrKswq7FJhdmGXCnMKr6gwt+CyyqtwpwrzCjpVmF9wSYXa/IsqLMjvUGFhfocKdfkXVFiUd16FxXntKtTntauwJO+cCkvzzqrQkHtGhWW5Z1RYnntahRW5p1RYmdOmwqqcNhVW55xUYU3OCRXWZreqsC67VYX12cdV2JB9TIXGrBYVNma1qLAp66gKm7OOqLAls1mFrZnNKmzLPKzC9sxDKuzIPKhCU/+DKq/CB1TY2X+/Crv671Nhd8Y+FfZk7FVhb8YeFfZl7FZhf/puFQ6k71LhYPpOFQ6lN6lwOK1Jhea0HSocSduuwtG0bSq0pG5T4VjqVhWOp25RoTV1swonUjercDJlkwptKRtVOJXSqMLplEYVziRvUOFs8noVziWvU6E9eZ0K55PWqnAhaY0KHUmrVbiYtFqFS/1WqdDZb6UKl/utUPGFryQuV6ErcZkKVxMbVLiW2KDC9cSlKtxIWKLCzYR6FW4l1KtwO2GxCnfiF6lwN75OhXvxdSrcj1+oQnfcAhUexNWq8DCuVoWeuPkqPIqdp8Lj2Lkq9MbOVeFJ7BwVnsbMVqEvZpYKz2JmqfA8ZqYKL2JmqPAyukaF16NrVHgjeroKb0ZPU+GtqGoV3o6qVuGdqKkqr8JTVHg3crIK70VOVuH9yEkqfBA5UYUPI6pU+CiiSoWPIyao8EnEeBU+DR+nwmfh41T4PHysCl+Ej1Hhy/DRKnwVNlqFr8NGqfBN2EgVvg2rVOG70EoVvg8docIPocNV+DF0mAo/hQxT4eeQoSr8EjJEhV9DBqvwW/BgFX4PHqTCH8EDVfgzuEKFv4IqVPg76DUV/gkaoMK/QQEV/gsKqPwPOHhaUIxvURgAAAAASUVORK5CYII=",
+            "alt_text": "Another"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rating",
+      "properties": {
+        "rating": 3.5
+      }
+    },
+    {
+      "name": "Rating",
+      "properties": {
+        "rating": 5,
+        "alignment": "center"
+      }
+    },
+    {
+      "name": "Rating",
+      "properties": {
+        "rating": 0,
+        "alignment": "right"
+      }
+    },
+    {
+      "name": "Review",
+      "properties": {
+        "title": "Works great",
+        "author": "Someone",
+        "body": "I would **recommend** it.",
+        "rating": 4.5
+      }
+    },
+    {
+      "name": "Review",
+      "properties": {
+        "title": "A review without an author or a rating, whose title is rather long",
+        "body": "Still fine."
+      }
+    },
+    {
+      "name": "StackView",
+      "properties": {
+        "orientation": "horizontal",
+        "children": [
+          {
+            "name": "ImageView",
+            "properties": {
+              "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAA3ElEQVR42s3C5yoAAABG0WvvvffeI/9JkiRJJEmSJJEkSZJEkiRJkue9XuM7HfwjKv4WRMWfwqj4XRQVv4qj4mdJVPwojYrvZVHxrTwqvlZExZfKqPhcFRWfqqPiY01UfKiNivd1UfGuPireNkTFm8aoeN0UFa+ao+JlS1S8aI2K521R8aw9Kp52RMWTzqh43BUVj7qj4mFPVDzojYr7fVFxrz8q7g5ExZ3BqLg9FBW3hqPi5khU3BiNiutjUXFtPCquTkTFlcmouDwVFZemo+LiTFRcmI2K83NR/wFuSG8kMff++gAAAABJRU5ErkJggg==",
+              "alt_text": "Icon",
+              "image_size": {
+                "width": 48,
+                "height": 48
+              },
+              "corner_radius": 10
+            }
+          },
+          {
+            "name": "HeadingView",
+            "properties": {
+              "text": "Next to an icon",
+              "level": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "StackView",
+      "properties": {
+        "orientation": "horizontal",
+        "children": [
+          {
+            "name": "HeadingView",
+            "properties": {
+              "text": "Left",
+              "level": 3,
+              "alignment": "center"
+            }
+          },
+          {
+            "name": "Separator",
+            "properties": {
+              "direction": "vertical"
+            }
+          },
+          {
+            "name": "HeadingView",
+            "properties": {
+              "text": "Right",
+              "level": 3,
+              "alignment": "center"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "StackView",
+      "properties": {
+        "columns_on_pad": true,
+        "children": [
+          {
+            "name": "StackView",
+            "properties": {
+              "children": [
+                {
+                  "name": "HeadingView",
+                  "properties": {
+                    "text": "First column",
+                    "level": 2
+                  }
+                },
+                {
+                  "name": "TextView",
+                  "properties": {
+                    "content": "Next to the second column on iPad, and above it everywhere else."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "StackView",
+            "properties": {
+              "children": [
+                {
+                  "name": "HeadingView",
+                  "properties": {
+                    "text": "Second column",
+                    "level": 2
+                  }
+                },
+                {
+                  "name": "TextView",
+                  "properties": {
+                    "content": "Columns are equally wide."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "StackView",
+      "properties": {
+        "orientation": "horizontal",
+        "scrolling_item_width": 272,
+        "children": [
+          {
+            "name": "Button",
+            "properties": {
+              "action": "nd://open-package=com.example.package",
+              "children": [
+                {
+                  "name": "ImageView",
+                  "properties": {
+                    "url": "https://example.com/banner.png",
+                    "alt_text": "",
+                    "image_size": {
+                      "width": 272,
+                      "height": 153
+                    },
+                    "corner_radius": 10
+                  }
+                },
+                {
+                  "name": "HeadingView",
+                  "properties": {
+                    "text": "Banner 1",
+                    "level": 3,
+                    "auto_wrap": false
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "Button",
+            "properties": {
+              "action": "nd://open-package=com.example.package",
+              "children": [
+                {
+                  "name": "ImageView",
+                  "properties": {
+                    "url": "https://example.com/banner.png",
+                    "alt_text": "",
+                    "image_size": {
+                      "width": 272,
+                      "height": 153
+                    },
+                    "corner_radius": 10
+                  }
+                },
+                {
+                  "name": "HeadingView",
+                  "properties": {
+                    "text": "Banner 2",
+                    "level": 3,
+                    "auto_wrap": false
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "Button",
+            "properties": {
+              "action": "nd://open-package=com.example.package",
+              "children": [
+                {
+                  "name": "ImageView",
+                  "properties": {
+                    "url": "https://example.com/banner.png",
+                    "alt_text": "",
+                    "image_size": {
+                      "width": 272,
+                      "height": 153
+                    },
+                    "corner_radius": 10
+                  }
+                },
+                {
+                  "name": "HeadingView",
+                  "properties": {
+                    "text": "Banner 3",
+                    "level": 3,
+                    "auto_wrap": false
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "Button",
+            "properties": {
+              "action": "nd://open-package=com.example.package",
+              "children": [
+                {
+                  "name": "ImageView",
+                  "properties": {
+                    "url": "https://example.com/banner.png",
+                    "alt_text": "",
+                    "image_size": {
+                      "width": 272,
+                      "height": 153
+                    },
+                    "corner_radius": 10
+                  }
+                },
+                {
+                  "name": "HeadingView",
+                  "properties": {
+                    "text": "Banner 4",
+                    "level": 3,
+                    "auto_wrap": false
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Button",
+      "properties": {
+        "action": "nd://open-package=com.example.package",
+        "children": [
+          {
+            "name": "HeadingView",
+            "properties": {
+              "text": "Button",
+              "level": 2,
+              "alignment": "center",
+              "text_color": {
+                "light_theme": "#5856d6",
+                "dark_theme": "#7d7aff"
+              }
+            }
+          },
+          {
+            "name": "HeadingView",
+            "properties": {
+              "text": "with two lines",
+              "level": 3,
+              "alignment": "center",
+              "font_weight": "regular"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "TableView",
+      "properties": {
+        "elements": [
+          {
+            "name": "TableItem",
+            "properties": {
+              "title": "Version",
+              "text": "1.0"
+            }
+          },
+          {
+            "name": "TableItem",
+            "properties": {
+              "title": "Compatibility",
+              "text": "iOS 13.0 up to and including iOS 27.2, on every device"
+            }
+          },
+          {
+            "name": "TableButton",
+            "properties": {
+              "text": "Button with an icon",
+              "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAA3ElEQVR42s3C5yoAAABG0WvvvffeI/9JkiRJJEmSJJEkSZJEkiRJkue9XuM7HfwjKv4WRMWfwqj4XRQVv4qj4mdJVPwojYrvZVHxrTwqvlZExZfKqPhcFRWfqqPiY01UfKiNivd1UfGuPireNkTFm8aoeN0UFa+ao+JlS1S8aI2K521R8aw9Kp52RMWTzqh43BUVj7qj4mFPVDzojYr7fVFxrz8q7g5ExZ3BqLg9FBW3hqPi5khU3BiNiutjUXFtPCquTkTFlcmouDwVFZemo+LiTFRcmI2K83NR/wFuSG8kMff++gAAAABJRU5ErkJggg==",
+              "action": "https://example.com"
+            }
+          },
+          {
+            "name": "TableButton",
+            "properties": {
+              "text": "Button",
+              "action": "https://example.com",
+              "external": true,
+              "tint_override": {
+                "light_theme": "#ff3b30",
+                "dark_theme": "#ff453a"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "TabView",
+      "properties": {
+        "tabs": [
+          {
+            "title": "Details",
+            "children": [
+              {
+                "name": "TextView",
+                "properties": {
+                  "content": "The first tab."
+                }
+              }
+            ]
+          },
+          {
+            "title": "Changelog",
+            "children": [
+              {
+                "name": "HeadingView",
+                "properties": {
+                  "text": "1.0",
+                  "level": 2
+                }
+              },
+              {
+                "name": "TextView",
+                "properties": {
+                  "content": "- Initial release"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "VideoView",
+      "properties": {
+        "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8",
+        "alt_text": "A video",
+        "player_size": {
+          "width": 320,
+          "height": 180
+        },
+        "alignment": "center",
+        "show_controls": true
+      }
+    }
+  ]
+}

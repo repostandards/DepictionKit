@@ -7,11 +7,11 @@
 
 import Foundation
 
-public struct TableElement: Codable {
+public struct TableElement: Codable, Sendable {
     
     let name: String
     
-    let properties: TableElementProperties
+    let properties: any TableElementProperties
     
     enum CodingKeys: String, CodingKey {
         case name
@@ -24,12 +24,12 @@ public struct TableElement: Codable {
         switch name {
         case "TableItem": self.properties = try container.decode(TableItem.self, forKey: .properties)
         case "TableButton": self.properties = try container.decode(TableButton.self, forKey: .properties)
-        default: throw DecodingError.dataCorrupted(.init(codingPath:decoder.codingPath,
+        default: throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath,
                                                          debugDescription: "The table element \"\(name)\" is not implemented in this version."))
         }
     }
     
-    public init(name: String, properties: TableElementProperties) {
+    public init(name: String, properties: any TableElementProperties) {
         self.name = name
         self.properties = properties
     }

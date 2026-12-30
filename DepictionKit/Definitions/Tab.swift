@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Tab: Codable {
+public struct Tab: Codable, Sendable {
     
     let title: String
     

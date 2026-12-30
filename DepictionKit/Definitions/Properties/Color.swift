@@ -7,7 +7,7 @@
 
 import UIKit
 
-public struct Color: Codable {
+public struct Color: Codable, Sendable {
     
     let light_theme: UIColor
     let dark_theme: UIColor
@@ -44,9 +44,14 @@ public struct Color: Codable {
         try container.encode(dark_theme.hex, forKey: .dark_theme)
     }
     
-    internal init(light_theme: UIColor, dark_theme: UIColor) {
+    public init(light_theme: UIColor, dark_theme: UIColor) {
         self.light_theme = light_theme
         self.dark_theme = dark_theme
+    }
+    
+    internal var dynamicColor: UIColor {
+        let light = light_theme, dark = dark_theme
+        return UIColor { $0.userInterfaceStyle == .dark ? dark : light }
     }
     
 }

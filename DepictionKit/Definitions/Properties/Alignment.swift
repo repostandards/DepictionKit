@@ -7,7 +7,7 @@
 
 import UIKit
 
-public enum Alignment: String, Codable {
+public enum Alignment: String, Codable, Sendable {
     
     case left = "left"
     case center = "center"

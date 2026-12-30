@@ -14,7 +14,7 @@ public struct VideoViewProperties: ViewProperties {
     
     let alt_text: String
     
-    public enum Player: String, Codable {
+    public enum Player: String, Codable, Sendable {
         case native = "native"
         case web = "web"
     }
@@ -23,7 +23,7 @@ public struct VideoViewProperties: ViewProperties {
  
     let player_size: MediaSize
     
-    public enum VideoAutoplay: String, Codable {
+    public enum VideoAutoplay: String, Codable, Sendable {
         case disabled = "disabled"
         case once = "once"
         case loop = "loop"

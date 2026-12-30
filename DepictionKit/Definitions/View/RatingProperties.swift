@@ -17,7 +17,7 @@ public struct RatingProperties: ViewProperties {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.rating = try container.decode(Double.self, forKey: .rating)
         guard rating >= 0 && rating <= 5 else {
-            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Rating  ust be between 0 and 5"))
+            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Rating must be between 0 and 5"))
         }
         self.alignment = try container.decodeIfPresent(Alignment.self, forKey: .alignment) ?? .left
     }

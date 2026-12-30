@@ -7,7 +7,7 @@
 
 import Foundation
 
-public enum TextFormatting: String, Codable {
+public enum TextFormatting: String, Codable, Sendable {
     case markdown = "markdown"
     case html = "html"
 }
